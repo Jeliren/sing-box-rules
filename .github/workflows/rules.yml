@@ -1,0 +1,58 @@
+name: Rules
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '38 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sets
+          path: dist/*.json
+          retention-days: 2
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency: publish-rules
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: sets
+          path: ${{ runner.temp }}/sets
+      - name: Publish validated sets
+        run: |
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA" || exit 0
+          if git show-ref --verify --quiet refs/remotes/origin/published; then
+            git switch --track origin/published
+          else
+            git switch --orphan published
+          fi
+          cp "$RUNNER_TEMP"/sets/{manual,force,domestic}.json .
+          git restore --source="$GITHUB_SHA" -- LICENSE THIRD_PARTY_NOTICES.md
+          git add manual.json force.json domestic.json LICENSE THIRD_PARTY_NOTICES.md
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update rules from $GITHUB_SHA"
+          git push origin HEAD:published
