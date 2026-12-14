@@ -1,0 +1,16 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "cdn-telegram.org",
+        "showip.net",
+        "t.me",
+        "telegra.ph",
+        "telegram.me",
+        "telegram.org",
+        "telesco.pe"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_keyword": [
+        "yandex"
+      ],
+      "domain_suffix": [
+        "aeroflot.ru",
+        "bitrix.info",
+        "bitrix24.cn",
+        "bitrix24.com",
+        "bitrix24.com.br",
+        "bitrix24.com.tr",
+        "bitrix24.de",
+        "bitrix24.es",
+        "bitrix24.eu",
+        "bitrix24.fr",
+        "bitrix24.id",
+        "bitrix24.in",
+        "bitrix24.it",
+        "bitrix24.jp",
+        "bitrix24.net",
+        "bitrix24.pl",
+        "bitrix24.ru",
+        "bitrix24.shop",
+        "bitrix24.site",
+        "bitrix24.vn",
+        "bitrix24site.com",
+        "domclick.ru",
+        "lenta.ru",
+        "pobeda.aero",
+        "rcsi.store",
+        "redd.it",
+        "reddit.com",
+        "redditinc.com",
+        "redditmail.com",
+        "redditmedia.com",
+        "redditspace.com",
+        "redditstatic.com",
+        "redditstatus.com",
+        "rick-i-morty.net",
+        "s7.ru",
+        "trip.com",
+        "vkusnoitochka.ru",
+        "ya.ru",
+        "yastatic.net"
+      ]
+    }
+  ]
+}
